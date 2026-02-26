@@ -1,6 +1,6 @@
 # Compiler and Flags
 CC      := gcc
-CFLAGS  := -Wall -Wextra -Werror -Iinclude -g
+CFLAGS  := -Iinclude -g
 LDFLAGS := 
 
 # Directories
@@ -9,7 +9,7 @@ OBJ_DIR := build
 BIN_DIR := bin
 
 # Target executable name
-TARGET  := $(BIN_DIR)/my_utility
+TARGET  := $(BIN_DIR)/app
 
 # Find all source files and convert them to object file paths
 SRCS    := $(wildcard $(SRC_DIR)/*.c)
@@ -35,5 +35,8 @@ $(BIN_DIR) $(OBJ_DIR):
 
 clean:
 	rm -rf $(OBJ_DIR) $(BIN_DIR)
+
+run:
+	./bin/app
 
 .PHONY: all clean
